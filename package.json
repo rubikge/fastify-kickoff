@@ -13,7 +13,8 @@
     "build:ts": "tsc",
     "watch:ts": "tsc -w",
     "dev": "pnpm run build:ts && concurrently -k -p \"[{name}]\" -n \"TypeScript,App\" -c \"yellow.bold,cyan.bold\" \"pnpm:watch:ts\" \"pnpm:dev:start\"",
-    "dev:start": "fastify start -p 3006 --ignore-watch=.ts$ -w -l info -P dist/app.js"
+    "dev:start": "fastify start -p 3006 --ignore-watch=.ts$ -w -l info -P dist/app.js",
+    "lint": "eslint ."
   },
   "keywords": [],
   "author": "",
@@ -29,11 +30,18 @@
     "fastify-plugin": "^5.0.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@eslint/json": "^1.2.0",
+    "@eslint/markdown": "^8.0.0",
     "@types/node": "^25.5.0",
     "c8": "^11.0.0",
     "concurrently": "^9.0.0",
+    "eslint": "^10.1.0",
     "fastify-tsconfig": "^3.0.0",
+    "globals": "^17.4.0",
+    "jiti": "^2.6.1",
     "tsx": "^4.21.0",
-    "typescript": "~6.0.2"
+    "typescript": "~6.0.2",
+    "typescript-eslint": "8.57.3-alpha.3"
   }
 }
