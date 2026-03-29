@@ -1,5 +1,5 @@
 import { envSchema } from 'env-schema';
-import { Type, Static } from '@sinclair/typebox';
+import { Type, type Static } from '@sinclair/typebox';
 import 'dotenv/config';
 
 const schema = Type.Object({

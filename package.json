@@ -19,21 +19,21 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@sinclair/typebox": "^0.34.0",
-    "dotenv": "^16.4.0",
-    "env-schema": "^6.0.0",
-    "fastify": "^5.0.0",
-    "fastify-plugin": "^5.0.0",
     "@fastify/autoload": "^6.0.0",
     "@fastify/sensible": "^6.0.0",
-    "fastify-cli": "^7.4.1"
+    "@sinclair/typebox": "^0.34.0",
+    "dotenv": "^17.3.1",
+    "env-schema": "^7.0.0",
+    "fastify": "^5.0.0",
+    "fastify-cli": "^8.0.0",
+    "fastify-plugin": "^5.0.0"
   },
   "devDependencies": {
-    "@types/node": "^24.0.8",
-    "c8": "^10.1.2",
-    "ts-node": "^10.4.0",
+    "@types/node": "^25.5.0",
+    "c8": "^11.0.0",
     "concurrently": "^9.0.0",
     "fastify-tsconfig": "^3.0.0",
-    "typescript": "~5.9.2"
+    "ts-node": "^10.4.0",
+    "typescript": "~6.0.2"
   }
 }
