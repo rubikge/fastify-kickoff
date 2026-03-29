@@ -1,5 +1,4 @@
 import fp from "fastify-plugin";
-import { env } from "../env.js";
 
 export type SupportPluginOptions = object;
 
@@ -7,7 +6,7 @@ export type SupportPluginOptions = object;
 // to export the decorators to the outer scope
 export default fp<SupportPluginOptions>(async (fastify, _opts) => {
   fastify.decorate("someSupport", function () {
-    return env.NODE_ENV;
+    return "hugs";
   });
 });
 

@@ -8,5 +8,5 @@ test("support works standalone", async () => {
   void fastify.register(Support);
   await fastify.ready();
 
-  assert.equal(fastify.someSupport(), "development");
+  assert.equal(fastify.someSupport(), "hugs");
 });

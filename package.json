@@ -8,7 +8,7 @@
     "antigravity": "antigravity"
   },
   "scripts": {
-    "test": "pnpm run build:ts && tsc -p test/tsconfig.json && node --test --experimental-test-coverage --import tsx test/**/*.ts",
+    "test": "pnpm run build:ts && tsc -p test/tsconfig.json && NODE_ENV=test node --test --experimental-test-coverage --import tsx test/**/*.ts",
     "start": "pnpm run build:ts && fastify start -p 3006 -l info dist/app.js",
     "build:ts": "tsc",
     "watch:ts": "tsc -w",
@@ -52,6 +52,10 @@
     "typescript-eslint": "8.57.3-alpha.3"
   },
   "lint-staged": {
+    "*.{ts,js}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
     "**/*": "prettier --write --ignore-unknown"
   }
 }
