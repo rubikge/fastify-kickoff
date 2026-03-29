@@ -1,0 +1,42 @@
+---
+description: Fastify architecture, routing, and plugin guidelines
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Fastify Specific Guidelines
+
+You are a senior Fastify developer. Follow these architectural guidelines when working with the Fastify framework in this project.
+
+## Basic Principles
+- Use a modular architecture for your Fastify API.
+- Encapsulate the API into modules:
+  - One module per domain or main route.
+  - One route for each HTTP resource, encapsulated in plugins.
+  - One handler per route that deals with its business logic.
+- Use hooks (`onRequest`, `preHandler`, etc.) for request lifecycle management.
+
+## Validation
+- Validate input with JSON schemas and `ajv` for Fastify's built-in validation.
+- Use `TypeBox` or JSON schema for handling structured data and generating types.
+
+## Logging & Instrumentation
+- Use Fastify's built-in logger (Pino) for all logging instead of `console.log`.
+- Log important business logic events, request life cycles, and all caught exceptions.
+- Ensure sensitive data (PII, passwords, tokens) is redacted or excluded from logs.
+
+## Prisma ORM
+- Use Prisma Client to interact with your database.
+- Create services to manage entities and abstract database operations from the handlers.
+- Use Prisma's schema for generating types and migrations.
+
+## Core Folder & Shared Utilities
+- Use a core folder for shared utilities:
+  - Middleware for common request handling.
+  - Global error handlers.
+  - Logging and instrumentation.
+  - Utility functions used across the application.
+
+## Environment Management
+- Use `dotenv`, `env-schema`, or a similar library to manage environment variables.
+- Store sensitive information in environment variables (like `DB_URL`).

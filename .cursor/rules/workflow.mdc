@@ -1,0 +1,28 @@
+---
+description: General workflow, task planning, and commit guidelines
+globs: "**/*"
+alwaysApply: true
+---
+
+# Workflow and Commit Guidelines
+
+When solving complex or large tasks, follow these workflow and version control principles to mimic a professional human-like development process.
+
+## Task Planning & Commits
+- **Break Down Tasks**: Plan and divide large tasks into small, logical, and manageable steps.
+- **Small Commits**: Create small, focused commits for each completed step, rather than a single monolithic commit for the entire task.
+- **Pre-commit Checks**: Always run a build (e.g., `pnpm run build:ts` or `pnpm test`) and ensure the code compiles before creating a commit.
+
+## Commit Message Format
+Follow the Conventional Commits specification. Messages should be short, clear, and classic:
+- Format: `type(scope): subject` (scope is optional).
+- **Types**: `feat` (new feature), `fix` (bug fix), `docs` (documentation), `style` (formatting), `refactor` (code restructuring), `test` (adding/updating tests), `chore` (maintenance, dependencies).
+- **Subject**: Use imperative mood (e.g., "add", not "adds" or "added"). Keep it short (under 50 characters). Do not end with a period.
+- **Example**: `feat(auth): add JWT validation` or `fix: resolve crash on startup`
+
+## Handling Mistakes & Rework
+- **Reverting over Fix-ups**: If you need to undo changes or rework a significant portion of the implementation, prefer reverting commits (e.g., `git revert` or resetting) to return to a known good state, rather than piling on messy fix-up edits.
+
+## Task Completion
+- **Documentation Updates**: At the very end of a task, always review if the project architecture, dependencies, or setup have changed.
+- **Final Documentation Commit**: If changes occurred, update `README.md` and `.cursor/rules/project-context.mdc` accordingly. This documentation update must be done as a separate, final commit.

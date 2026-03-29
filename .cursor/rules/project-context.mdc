@@ -1,0 +1,35 @@
+---
+description: Project structure, context, and specific approaches for the API Backend
+globs: "**/*"
+alwaysApply: true
+---
+
+# API Backend Context
+
+This document serves as a high-level guide to the project structure, stack, and domain-specific approaches for the API Backend. It acts as a living document to be expanded as the project grows.
+
+## Core Tech Stack
+- **Framework**: Fastify v5+
+- **Language**: TypeScript (Strict Mode, ESM, `NodeNext` module resolution)
+- **Package Manager**: pnpm
+- **Test Runner**: Node.js native test runner (`node:test`, `node:assert`, `tsx`)
+- **Linting & Formatting**: ESLint (Flat Config) + Prettier + Husky (pre-commit, pre-push) + Lint-Staged
+
+## Project Structure
+- `/src` - Application source code.
+  - `/src/app.ts` - Application setup and entry point.
+  - `/src/routes/` - Fastify route handlers (e.g., `/routes/root.ts`, `/routes/health/index.ts`). Routes should be organized by domain/resource.
+  - `/src/plugins/` - Fastify plugins (e.g., `sensible.ts`, `support.ts`). Used to encapsulate reusable logic and dependencies.
+  - `/src/env.ts` - Environment variables schema and validation.
+- `/test` - Test suite mirroring the `/src` directory structure.
+  - Contains unit and integration tests (`*.test.ts`).
+  - `/test/helper.ts` - Test utilities and setup routines.
+- `/dist` - Compiled TypeScript output directory.
+
+## Specific Approaches
+1. **ESM Imports**: The project strictly uses ECMAScript modules (`"type": "module"`). All relative local imports must include the `.js` extension (e.g., `import { myUtil } from "./myUtil.js";`).
+2. **Environment Variables**: Managed and validated centrally (via `env-schema` in `src/env.ts`). Avoid accessing `process.env` directly in application logic without using the validated schema output.
+3. **Error Handling**: Utilizing `@fastify/sensible` for standardized HTTP error generation.
+4. **Git Hooks**: Commits and pushes are protected by Husky. Code must pass linting, formatting, and tests. Always address linter warnings and format issues locally.
+
+*(This rule should be updated with database conventions, Prisma schemas, domain models, and architecture decisions as the project evolves.)*

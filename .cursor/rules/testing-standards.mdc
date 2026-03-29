@@ -1,0 +1,27 @@
+---
+description: Testing standards, TDD, and coverage guidelines
+globs: "**/*.test.ts"
+alwaysApply: false
+---
+
+# Testing Standards
+
+Follow strict testing standards using the Node.js native test runner.
+
+## Core Testing Principles
+- Follow the Test-Driven Development (TDD) approach.
+- Mandatory unit and integration tests for all new code.
+- Ensure strict test coverage of at least 90%.
+
+## Framework & Tooling
+- Use the native Node.js test runner (`node:test` and `node:assert`).
+- Run tests via `tsx` with `--experimental-test-coverage` (as configured in `package.json`).
+- Write unit tests for every service, handler, and public function.
+- Write end-to-end (acceptance) tests using Fastify's `inject` method for simulating requests.
+- Create a `/health` route for health checks or smoke tests in each module.
+
+## Test Structure & Nomenclature
+- Follow the Arrange-Act-Assert (AAA) convention for tests.
+- Alternatively, follow the Given-When-Then convention for acceptance tests.
+- Name test variables clearly following conventions like: `inputX`, `mockX`, `actualX`, `expectedX`, etc.
+- Use test doubles (mocks, stubs) to simulate dependencies, except for third-party dependencies that are not expensive to execute.
