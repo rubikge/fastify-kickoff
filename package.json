@@ -14,7 +14,9 @@
     "watch:ts": "tsc -w",
     "dev": "pnpm run build:ts && concurrently -k -p \"[{name}]\" -n \"TypeScript,App\" -c \"yellow.bold,cyan.bold\" \"pnpm:watch:ts\" \"pnpm:dev:start\"",
     "dev:start": "fastify start -p 3006 --ignore-watch=.ts$ -w -l info -P dist/app.js",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{ts,js,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,js,json,md}\""
   },
   "keywords": [],
   "author": "",
@@ -37,11 +39,16 @@
     "c8": "^11.0.0",
     "concurrently": "^9.0.0",
     "eslint": "^10.1.0",
+    "eslint-config-prettier": "^10.1.8",
     "fastify-tsconfig": "^3.0.0",
     "globals": "^17.4.0",
     "jiti": "^2.6.1",
+    "prettier": "3.8.1",
     "tsx": "^4.21.0",
     "typescript": "~6.0.2",
     "typescript-eslint": "8.57.3-alpha.3"
+  },
+  "lint-staged": {
+    "**/*": "prettier --write --ignore-unknown"
   }
 }
