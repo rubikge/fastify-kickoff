@@ -1,11 +1,11 @@
-import { envSchema } from 'env-schema';
-import { Type, type Static } from '@sinclair/typebox';
-import 'dotenv/config';
+import { envSchema } from "env-schema";
+import { Type, type Static } from "@sinclair/typebox";
+import "dotenv/config";
 
 const schema = Type.Object({
   NODE_ENV: Type.Union(
-    [Type.Literal('development'), Type.Literal('production'), Type.Literal('test')],
-    { default: 'development' },
+    [Type.Literal("development"), Type.Literal("production"), Type.Literal("test")],
+    { default: "development" },
   ),
 });
 

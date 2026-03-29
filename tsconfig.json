@@ -6,7 +6,7 @@
     "sourceMap": true,
     "moduleResolution": "NodeNext",
     "module": "NodeNext",
-    "target":  "esnext",
+    "target": "esnext",
     "esModuleInterop": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true
