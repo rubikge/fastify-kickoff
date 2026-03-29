@@ -8,7 +8,7 @@
     "antigravity": "antigravity"
   },
   "scripts": {
-    "test": "pnpm run build:ts && tsc -p test/tsconfig.json && FASTIFY_AUTOLOAD_TYPESCRIPT=1 node --test --experimental-test-coverage --loader ts-node/esm test/**/*.ts",
+    "test": "pnpm run build:ts && tsc -p test/tsconfig.json && node --test --experimental-test-coverage --import tsx test/**/*.ts",
     "start": "pnpm run build:ts && fastify start -p 3006 -l info dist/app.js",
     "build:ts": "tsc",
     "watch:ts": "tsc -w",
@@ -33,7 +33,7 @@
     "c8": "^11.0.0",
     "concurrently": "^9.0.0",
     "fastify-tsconfig": "^3.0.0",
-    "ts-node": "^10.4.0",
+    "tsx": "^4.21.0",
     "typescript": "~6.0.2"
   }
 }
