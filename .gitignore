@@ -67,3 +67,5 @@ dist
 # local env (secrets)
 .env
 .env.local
+
+/src/generated/prisma

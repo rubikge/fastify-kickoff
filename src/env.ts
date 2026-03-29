@@ -7,6 +7,7 @@ const schema = Type.Object({
     [Type.Literal("development"), Type.Literal("production"), Type.Literal("test")],
     { default: "development" },
   ),
+  DATABASE_URL: Type.String(),
 });
 
 export type Env = Static<typeof schema>;
