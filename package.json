@@ -16,7 +16,8 @@
     "dev:start": "fastify start -p 3006 --ignore-watch=.ts$ -w -l info -P dist/app.js",
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{ts,js,json,md}\"",
-    "format:check": "prettier --check \"**/*.{ts,js,json,md}\""
+    "format:check": "prettier --check \"**/*.{ts,js,json,md}\"",
+    "prepare": "husky"
   },
   "keywords": [],
   "author": "",
@@ -42,7 +43,9 @@
     "eslint-config-prettier": "^10.1.8",
     "fastify-tsconfig": "^3.0.0",
     "globals": "^17.4.0",
+    "husky": "^9.1.7",
     "jiti": "^2.6.1",
+    "lint-staged": "^16.4.0",
     "prettier": "3.8.1",
     "tsx": "^4.21.0",
     "typescript": "~6.0.2",
