@@ -1,4 +1,5 @@
 # Ignore artifacts:
+tmp
 dist
 build
 coverage

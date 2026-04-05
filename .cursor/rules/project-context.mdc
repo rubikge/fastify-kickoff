@@ -26,8 +26,10 @@ This document serves as a high-level guide to the project structure, stack, and 
 - `/prisma/schema.prisma`, `/prisma/migrations/` - Prisma schema and SQL migrations.
 - `/prisma.config.ts` - Prisma 7 config (`datasource.url`, migration path). Imports `dotenv/config` so CLI commands (`migrate`, `generate`) load root `.env` before `defineConfig` runs.
 - `/test` - Test suite mirroring the `/src` directory structure.
+  - `pnpm test` runs only `test/**/*.test.ts` (fixtures and helpers are not executed as tests).
   - Contains unit and integration tests (`*.test.ts`).
   - `/test/helper.ts` - Test utilities and setup routines.
+  - `/test/fixtures/` - Shared sample payloads for tests.
 - `/dist` - Compiled TypeScript output directory.
 
 ## Specific Approaches
