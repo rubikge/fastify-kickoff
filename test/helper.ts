@@ -1,3 +1,4 @@
+import "dotenv/config";
 import * as test from "node:test";
 import { type TypeBoxTypeProvider, TypeBoxValidatorCompiler } from "@fastify/type-provider-typebox";
 import Fastify from "fastify";
