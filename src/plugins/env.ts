@@ -1,20 +1,17 @@
 import fastifyEnv from "@fastify/env";
 import fp from "fastify-plugin";
-import { envJsonSchema } from "../config/env-json-schema.js";
+import { envSchema, type EnvConfig } from "../config/env-json-schema.js";
 
 declare module "fastify" {
   interface FastifyInstance {
-    config: {
-      NODE_ENV: "development" | "production" | "test";
-      DATABASE_URL: string;
-    };
+    config: EnvConfig;
   }
 }
 export default fp(
   async (fastify) => {
     await fastify.register(fastifyEnv, {
       confKey: "config",
-      schema: envJsonSchema,
+      schema: envSchema,
       dotenv: true,
     });
   },
