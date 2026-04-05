@@ -9,7 +9,7 @@ alwaysApply: true
 This document serves as a high-level guide to the project structure, stack, and domain-specific approaches for the API Backend. It acts as a living document to be expanded as the project grows.
 
 ## Core Tech Stack
-- **Framework**: Fastify v5+
+- **Framework**: Fastify v5+ (`@fastify/env`, `@fastify/type-provider-typebox`, `typebox` for env + typed routes)
 - **Language**: TypeScript (Strict Mode, ESM, `NodeNext` module resolution)
 - **Package Manager**: pnpm
 - **Test Runner**: Node.js native test runner (`node:test`, `node:assert`, `tsx`)
@@ -17,10 +17,14 @@ This document serves as a high-level guide to the project structure, stack, and 
 
 ## Project Structure
 - `/src` - Application source code.
-  - `/src/app.ts` - Application setup and entry point.
+  - `/src/server.ts` - Process entry: Fastify instance with TypeBox type provider and listener.
+  - `/src/app.ts` - Application plugin (autoload for routes and plugins).
   - `/src/routes/` - Fastify route handlers (e.g., `/routes/root.ts`, `/routes/health/index.ts`). Routes should be organized by domain/resource.
-  - `/src/plugins/` - Fastify plugins (e.g., `sensible.ts`, `support.ts`). Used to encapsulate reusable logic and dependencies.
-  - `/src/env.ts` - Environment variables schema and validation.
+  - `/src/plugins/` - Fastify plugins (e.g., `env.ts`, `sensible.ts`, `support.ts`). Used to encapsulate reusable logic and dependencies.
+  - `/src/config/env-json-schema.ts` - JSON Schema for environment variables consumed by `@fastify/env`.
+  - `/src/types/fastify-env-augment.ts` - `FastifyInstance.config` TypeScript augmentation.
+- `/prisma/schema.prisma`, `/prisma/migrations/` - Prisma schema and SQL migrations.
+- `/prisma.config.ts` - Prisma 7 config (`datasource.url`, migration path). Imports `dotenv/config` so CLI commands (`migrate`, `generate`) load root `.env` before `defineConfig` runs.
 - `/test` - Test suite mirroring the `/src` directory structure.
   - Contains unit and integration tests (`*.test.ts`).
   - `/test/helper.ts` - Test utilities and setup routines.
@@ -28,8 +32,9 @@ This document serves as a high-level guide to the project structure, stack, and 
 
 ## Specific Approaches
 1. **ESM Imports**: The project strictly uses ECMAScript modules (`"type": "module"`). All relative local imports must include the `.js` extension (e.g., `import { myUtil } from "./myUtil.js";`).
-2. **Environment Variables**: Managed and validated centrally (via `env-schema` in `src/env.ts`). Avoid accessing `process.env` directly in application logic without using the validated schema output.
-3. **Error Handling**: Utilizing `@fastify/sensible` for standardized HTTP error generation.
-4. **Git Hooks**: Commits and pushes are protected by Husky. Code must pass linting, formatting, and tests. Always address linter warnings and format issues locally.
+2. **Environment Variables**: Loaded and validated with `@fastify/env` (see `plugins/env.ts`, schema in `config/env-json-schema.ts`). Use `fastify.config` (and route `request.getEnvs()` when needed) instead of ad hoc `process.env` reads in handlers.
+3. **Route typing**: `@fastify/type-provider-typebox` with `typebox` schemas; root server applies `TypeBoxValidatorCompiler` and `TypeBoxTypeProvider` (see `server.ts` and `test/helper.ts`).
+4. **Error Handling**: Utilizing `@fastify/sensible` for standardized HTTP error generation.
+5. **Git Hooks**: Commits and pushes are protected by Husky. Code must pass linting, formatting, and tests. Always address linter warnings and format issues locally.
 
 *(This rule should be updated with database conventions, Prisma schemas, domain models, and architecture decisions as the project evolves.)*

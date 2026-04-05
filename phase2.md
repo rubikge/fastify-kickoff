@@ -37,7 +37,7 @@ Please implement the following test suites and setup logic:
 **Scenario B: Entity Resolution & State Accumulation (Orders)**
 
 - **Action:** `POST /api/v1/events` with `orderCreatedPayload`, then `POST` with `orderConfirmedPayload`.
-- **Verify DB State (using raw SQL query in test):** * Expect exactly *one\* order in the `orders` table.
+- **Verify DB State (using raw SQL query in test):** Expect exactly \*one\* order in the `orders` table.
   - Expect exactly _two_ records for this order in the `order_status_history` table (one for 'Created', one for 'Confirmed').
 
 **Scenario C: Entity Resolution (Customers)**

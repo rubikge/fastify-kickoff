@@ -1,9 +1,21 @@
-import type { FastifyPluginAsync } from "fastify";
+import { Type, type FastifyPluginAsyncTypebox } from "@fastify/type-provider-typebox";
 
-const root: FastifyPluginAsync = async (fastify, _opts): Promise<void> => {
-  fastify.get("/", async function (_request, _reply) {
-    return { root: true };
-  });
+const root: FastifyPluginAsyncTypebox = async (fastify, _opts): Promise<void> => {
+  fastify.get(
+    "/",
+    {
+      schema: {
+        response: {
+          200: Type.Object({
+            root: Type.Boolean(),
+          }),
+        },
+      },
+    },
+    async function handler(_request, _reply) {
+      return { root: true };
+    },
+  );
 };
 
 export default root;

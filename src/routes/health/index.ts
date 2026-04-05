@@ -1,9 +1,19 @@
-import type { FastifyPluginAsync } from "fastify";
+import { Type, type FastifyPluginAsyncTypebox } from "@fastify/type-provider-typebox";
 
-const health: FastifyPluginAsync = async (fastify, _opts): Promise<void> => {
-  fastify.get("/", async function (_request, reply) {
-    return reply.send("ok");
-  });
+const health: FastifyPluginAsyncTypebox = async (fastify, _opts): Promise<void> => {
+  fastify.get(
+    "/",
+    {
+      schema: {
+        response: {
+          200: Type.String(),
+        },
+      },
+    },
+    async function handler(_request, reply) {
+      return reply.send("ok");
+    },
+  );
 };
 
 export default health;
