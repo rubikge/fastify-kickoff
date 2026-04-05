@@ -1,3 +1,4 @@
+import "dotenv/config";
 import Fastify from "fastify";
 import { type TypeBoxTypeProvider, TypeBoxValidatorCompiler } from "@fastify/type-provider-typebox";
 import { app } from "./app.js";

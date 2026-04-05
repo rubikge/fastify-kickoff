@@ -10,7 +10,7 @@ declare module "fastify" {
 }
 
 export default fp(
-  async (fastify, _opts) => {
+  async (fastify) => {
     const pool = new pg.Pool({ connectionString: fastify.config.DATABASE_URL });
     const adapter = new PrismaPg(pool);
     const prisma = new PrismaClient({ adapter });
