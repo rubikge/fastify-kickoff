@@ -4,6 +4,35 @@ import * as assert from "node:assert";
 import { build } from "../helper.js";
 import { createTestPrisma } from "../integration-prisma.js";
 
+test("POST /v1/events returns 200 with nested JSON body", async (t) => {
+  const app = await build(t);
+  const payload = { source: "test", nested: { items: [1, true, null, { k: "v" }] } };
+
+  const res = await app.inject({
+    method: "POST",
+    url: "/v1/events",
+    headers: { "content-type": "application/json" },
+    payload,
+  });
+
+  assert.equal(res.statusCode, 200);
+  const body = JSON.parse(res.payload) as { ok?: unknown };
+  assert.deepStrictEqual(body, { ok: true });
+});
+
+test("POST /v1/events returns 400 on malformed JSON body", async (t) => {
+  const app = await build(t);
+
+  const res = await app.inject({
+    method: "POST",
+    url: "/v1/events",
+    headers: { "content-type": "application/json" },
+    payload: "{not-json",
+  });
+
+  assert.equal(res.statusCode, 400);
+});
+
 test("GET /v1/events/unprocessed returns 200 and an array", async (t) => {
   const app = await build(t);
 

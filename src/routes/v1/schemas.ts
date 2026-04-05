@@ -1,4 +1,26 @@
 import { Type } from "@fastify/type-provider-typebox";
+import type { Static } from "typebox";
+
+const jsonValueDefs = {
+  JsonValue: Type.Union([
+    Type.String(),
+    Type.Number(),
+    Type.Boolean(),
+    Type.Null(),
+    Type.Array(Type.Ref("JsonValue")),
+    Type.Record(Type.String(), Type.Ref("JsonValue")),
+  ]),
+};
+
+/** JSON-serializable value (recursive). */
+export const jsonValueSchema = Type.Cyclic(jsonValueDefs, "JsonValue");
+
+export type JsonValue = Static<typeof jsonValueSchema>;
+
+/** POST /v1/events success body. */
+export const postEventOkResponseSchema = Type.Object({
+  ok: Type.Literal(true),
+});
 
 /** Pagination for list endpoints (take default 50, max 100). */
 export const paginationQuerySchema = Type.Object({
