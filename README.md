@@ -36,6 +36,18 @@ This is a modern, strict, and production-ready template for building Fastify-bas
 3. **Error Handling**: Utilizing `@fastify/sensible` for standardized HTTP error responses.
 4. **Git Hooks**: Commits and pushes are protected by Husky. Code must pass linting, formatting, and tests before changes can be pushed.
 
+## HTTP API (v1)
+
+Versioned domain routes live under the **`/v1`** path prefix (via `@fastify/autoload` and `src/routes/v1/`). Unversioned routes stay at **`/`** and **`/health`**.
+
+| Method | Path                        |
+| ------ | --------------------------- |
+| GET    | `/v1/customers`             |
+| GET    | `/v1/customers/:customerId` |
+| GET    | `/v1/events/unprocessed`    |
+
+The customers list endpoint supports optional query parameters `take` (default 50, maximum 100) and `skip`.
+
 ## Getting Started
 
 ### Installation
@@ -52,7 +64,7 @@ In the project directory, you can run the following commands:
 
 - **`pnpm run dev`**: Starts the application in development mode with live reloading (runs on port 3006).
 - **`pnpm start`**: Builds the TypeScript code and runs the production build.
-- **`pnpm test`**: Runs the test suite with coverage using the native Node.js test runner.
+- **`pnpm test`**: Runs the test suite with coverage using the native Node.js test runner. Tests that call `/v1` routes expect **`DATABASE_URL`** (see `.env`) and a database with migrations applied (`pnpm exec prisma migrate deploy`).
 - **`pnpm run lint`**: Runs ESLint to check for code quality issues.
 - **`pnpm run format`**: Formats the codebase using Prettier.
 - **`pnpm run format:check`**: Checks if the code is properly formatted.
