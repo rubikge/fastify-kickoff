@@ -21,8 +21,8 @@ This document serves as a high-level guide to the project structure, stack, and 
   - `/src/app.ts` - Application plugin (autoload for routes and plugins).
   - `/src/routes/` - Fastify route handlers (e.g., `/routes/root.ts`, `/routes/health/index.ts`). Routes should be organized by domain/resource.
   - `/src/plugins/` - Fastify plugins (e.g., `env.ts`, `sensible.ts`, `prisma.ts`). Used to encapsulate reusable logic and dependencies.
-  - `/src/config/env-json-schema.ts` - JSON Schema for environment variables consumed by `@fastify/env`.
-  - `FastifyInstance.config` TypeScript augmentation lives in `plugins/env.ts` (and Prisma-related types in `plugins/prisma.ts`).
+  - `/src/config/env-json-schema.ts` - TypeBox schema (`envSchema`) and `EnvConfig` for `@fastify/env`.
+  - `FastifyInstance.config` is typed as `EnvConfig` in `plugins/env.ts` (Prisma-related types in `plugins/prisma.ts`).
 - `/prisma/schema.prisma`, `/prisma/migrations/` - Prisma schema and SQL migrations.
 - `/prisma.config.ts` - Prisma 7 config (`datasource.url`, migration path). Imports `dotenv/config` so CLI commands (`migrate`, `generate`) load root `.env` before `defineConfig` runs.
 - `/test` - Test suite mirroring the `/src` directory structure.
