@@ -1,21 +1,7 @@
 import { Type } from "@fastify/type-provider-typebox";
-import type { Static } from "typebox";
 
-const jsonValueDefs = {
-  JsonValue: Type.Union([
-    Type.String(),
-    Type.Number(),
-    Type.Boolean(),
-    Type.Null(),
-    Type.Array(Type.Ref("JsonValue")),
-    Type.Record(Type.String(), Type.Ref("JsonValue")),
-  ]),
-};
-
-/** JSON-serializable value (recursive). */
-export const jsonValueSchema = Type.Cyclic(jsonValueDefs, "JsonValue");
-
-export type JsonValue = Static<typeof jsonValueSchema>;
+/** Accepts any valid JSON body. */
+export const jsonValueSchema = Type.Unknown();
 
 /** POST /v1/events success body. */
 export const postEventOkResponseSchema = Type.Object({
