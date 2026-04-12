@@ -5,6 +5,7 @@ import {
   postEventOkResponseSchema,
   unprocessedEventsResponseSchema,
 } from "../schemas.js";
+import { findUnprocessed } from "./service.js";
 
 type UnprocessedEventsResponse = Static<typeof unprocessedEventsResponseSchema>;
 
@@ -35,14 +36,7 @@ const events: FastifyPluginAsyncTypebox = async (fastify): Promise<void> => {
       },
     },
     async function handler() {
-      const rows = await fastify.prisma.event.findMany({
-        where: {
-          customerId: null,
-          orderId: null,
-          appointmentId: null,
-        },
-        orderBy: { occurredAt: "asc" },
-      });
+      const rows = await findUnprocessed(fastify.prisma);
       return JSON.parse(JSON.stringify(rows)) as UnprocessedEventsResponse;
     },
   );
