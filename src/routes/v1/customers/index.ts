@@ -1,4 +1,4 @@
-import { type FastifyPluginAsyncTypebox } from "@fastify/type-provider-typebox";
+import { Type, type FastifyPluginAsyncTypebox } from "@fastify/type-provider-typebox";
 import type { Static } from "typebox";
 import {
   customerDetailSchema,
@@ -8,6 +8,7 @@ import {
   MAX_LIST_TAKE,
   paginationQuerySchema,
 } from "../schemas.js";
+import { deleteCustomerCascade, findAll, findById } from "./service.js";
 
 type CustomerListResponse = Static<typeof customerListResponseSchema>;
 type CustomerDetailResponse = Static<typeof customerDetailSchema>;
@@ -27,20 +28,7 @@ const customers: FastifyPluginAsyncTypebox = async (fastify): Promise<void> => {
       const take = Math.min(request.query.take ?? DEFAULT_LIST_TAKE, MAX_LIST_TAKE);
       const skip = request.query.skip ?? 0;
 
-      const rows = await fastify.prisma.customer.findMany({
-        orderBy: { createdAt: "desc" },
-        take,
-        skip,
-        select: {
-          id: true,
-          externalCustomerId: true,
-          firstName: true,
-          lastName: true,
-          birthDate: true,
-          gender: true,
-          createdAt: true,
-        },
-      });
+      const rows = await findAll(fastify.prisma, { take, skip });
       return JSON.parse(JSON.stringify(rows)) as CustomerListResponse;
     },
   );
@@ -58,21 +46,7 @@ const customers: FastifyPluginAsyncTypebox = async (fastify): Promise<void> => {
     async function handler(request, reply) {
       const { customerId } = request.params;
 
-      const customer = await fastify.prisma.customer.findUnique({
-        where: { id: customerId },
-        include: {
-          addresses: true,
-          contacts: true,
-          appointments: true,
-          orders: {
-            include: {
-              statusHistory: {
-                orderBy: { changedAt: "desc" },
-              },
-            },
-          },
-        },
-      });
+      const customer = await findById(fastify.prisma, customerId);
 
       if (!customer) {
         return reply.notFound();
@@ -86,6 +60,29 @@ const customers: FastifyPluginAsyncTypebox = async (fastify): Promise<void> => {
         })),
       };
       return JSON.parse(JSON.stringify(body)) as CustomerDetailResponse;
+    },
+  );
+
+  fastify.delete(
+    "/:customerId",
+    {
+      schema: {
+        params: customerIdParamsSchema,
+        response: {
+          204: Type.Null(),
+        },
+      },
+    },
+    async function handler(request, reply) {
+      const { customerId } = request.params;
+
+      const deleted = await deleteCustomerCascade(fastify.prisma, customerId);
+
+      if (!deleted) {
+        return reply.notFound();
+      }
+
+      return reply.code(204).send(null);
     },
   );
 };
